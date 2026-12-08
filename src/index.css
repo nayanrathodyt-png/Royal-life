@@ -1,0 +1,120 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #07060B;
+    color: #F4F2FA;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #07060B;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07060B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2240;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4C3B75;
+}
+
+@keyframes giftFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.75);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.06);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-28px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(0.92);
+  }
+}
+
+.animate-gift-float {
+  animation: giftFloatUp 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gift3dFigurine {
+  0% {
+    transform: perspective(700px) rotateY(-24deg) scale(0.7);
+  }
+  50% {
+    transform: perspective(700px) rotateY(14deg) scale(1.06);
+  }
+  100% {
+    transform: perspective(700px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-gift-3d {
+  animation: gift3dFigurine 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-bar {
+  animation: voiceWave 0.65s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gift-float,
+  .animate-gift-3d,
+  .animate-voice-bar {
+    animation: none !important;
+  }
+}

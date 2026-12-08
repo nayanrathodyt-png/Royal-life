@@ -1,0 +1,10 @@
+{
+  "name": "Remix Royal Life",
+  "description": "Voice-first social gaming platform featuring live WebRTC audio rooms, animated virtual gifts, PK battles, and real-time multiplayer mini-games.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
